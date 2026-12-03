@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Secrets / tokens
+.env
+*.token
+secrets*
+hf_token*
+
+# Data, models, indexes: these live on Google Drive, never in git
+# (root-anchored: src/evirag/data/ is a code package and must stay tracked)
+/artifacts/
+/data/
+/images/
+*.jpg
+*.jpeg
+*.png
+*.zip
+*.tar
+*.tar.gz
+*.faiss
+*.index
+*.npy
+*.npz
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+hf_cache/
+
+# Large or intermediate result files (summary tables in results/ ARE committed)
+results/**/raw/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

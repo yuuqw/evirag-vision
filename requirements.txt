@@ -1,0 +1,18 @@
+# Runtime dependencies for Google Colab (runtime version 2026.10: Python 3.13, PyTorch 2.11).
+# DO NOT add torch, torchvision or numpy here: they are preinstalled on Colab and
+# reinstalling them breaks the CUDA build. Packages already present on Colab are
+# listed with a lower bound only, so pip leaves the preinstalled version alone.
+#
+# Each line states why the package is needed.
+
+pyyaml>=6.0                 # configs/default.yaml loader
+transformers>=5.0           # CLIP, BLIP (ITM, caption, VQA), FLAN-T5; preinstalled on Colab (5.x)
+sentencepiece>=0.2          # T5 tokenizer
+pillow>=10.0                # image loading
+tqdm>=4.66                  # progress bars for resumable batch jobs
+faiss-cpu>=1.8              # IndexFlatIP over ~1.5k CLIP vectors; CPU is fast enough at this size
+sentence-transformers>=3.0  # CrossEncoder for NLI and (bonus) text rerank
+gradio>=5.0                 # demo app (M4)
+
+# Planned for later milestones (added when the milestone starts):
+#   easyocr  (M7, OCR bonus)

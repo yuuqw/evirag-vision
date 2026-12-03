@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evirag"
+version = "0.1.0"
+description = "Evidence-grounded multimodal RAG: retrieve images, extract evidence, answer with [IMG-xx] citations, abstain when unsupported."
+readme = "README.md"
+requires-python = ">=3.11"
+# Runtime deps for Colab live in requirements.txt (torch/numpy come preinstalled
+# there and must not be reinstalled). Only the config loader is needed to import
+# the core package on a CPU-only dev machine.
+dependencies = ["pyyaml>=6.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

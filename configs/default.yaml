@@ -1,0 +1,74 @@
+# EviRAG-Vision default configuration.
+# Every model name and threshold used by the code must come from this file.
+
+paths:
+  # Root for persistent artifacts (Google Drive on Colab).
+  # null -> $EVIRAG_HOME, or ./artifacts if the variable is unset.
+  home: null
+  # Sub-directories of `home`.
+  data: data
+  index: index
+  cache: cache
+  results: results
+  # Fast local copy of the unzipped images + metadata.jsonl (/content/data on Colab).
+  # null -> $EVIRAG_LOCAL_DATA, or <home>/data if the variable is unset.
+  local_data: null
+  # Raw archives (val2017.zip ~0.8 GB). Keep on fast local disk, not on Drive.
+  # null -> <local_data>/raw
+  downloads: null
+
+data:
+  include_textvqa: false  # TextVQA belongs to the OCR extension (M7)
+  seed: 42
+  coco_count: 1200
+  textvqa_count: 300
+  coco_images_url: http://images.cocodataset.org/zips/val2017.zip
+  coco_annotations_url: http://images.cocodataset.org/annotations/annotations_trainval2017.zip
+  textvqa_json_url: https://dl.fbaipublicfiles.com/textvqa/data/TextVQA_0.5.1_val.json
+  textvqa_images_url: https://dl.fbaipublicfiles.com/textvqa/images/train_val_images.zip
+  textvqa_license: CC BY 4.0
+
+models:
+  clip: openai/clip-vit-base-patch32
+  itm: Salesforce/blip-itm-base-coco
+  caption: Salesforce/blip-image-captioning-base
+  vqa: Salesforce/blip-vqa-base
+  generator: google/flan-t5-large
+  text_reranker: cross-encoder/ms-marco-MiniLM-L-6-v2
+  nli: cross-encoder/nli-deberta-v3-base
+  ocr_languages: [en]
+
+runtime:
+  device: auto            # auto | cuda | cpu
+  blip_dtype: float16     # BLIP models run in fp16 on GPU
+  generator_dtype: float32  # keep FLAN-T5 in fp32/bf16; check output quality before lowering
+  batch_size: 32
+
+retrieval:
+  faiss_top_k: 20         # CLIP candidates passed to the reranker
+  rerank_top_n: 5         # max images kept after BLIP-ITM rerank
+
+evidence:
+  caption_max_new_tokens: 30
+  caption_num_beams: 3
+  vqa_max_new_tokens: 10
+  # After rerank, images whose ITM match probability is below this are not used
+  # as evidence (the top-1 image is always kept). PLACEHOLDER, tuned in M5.
+  min_itm: 0.3
+
+generation:
+  max_context_tokens: 512  # counted with the real FLAN-T5 tokenizer
+  max_new_tokens: 64
+  num_beams: 4
+  insufficient_token: INSUFFICIENT_EVIDENCE
+
+# Abstention gates. PLACEHOLDER values: they are re-selected on the dev split in M5
+# and the chosen values plus the tuning log are saved under results/.
+gates:
+  tau_retrieval: 0.5        # Gate 1: abstain if max ITM "match" probability < tau
+  nli_entailment_min: 0.5   # Gate 3: min entailment prob for a cited sentence
+  contradiction_min: 0.7    # Gate 2: NLI contradiction prob between same-object evidence
+
+eval:
+  recall_ks: [1, 5, 10]
+  latency_warmup: 3         # warm-up queries excluded from p50/p95
