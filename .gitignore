@@ -47,3 +47,12 @@ results/**/raw/
 Thumbs.db
 .vscode/
 .idea/
+
+.claude
+
+scripts
+tests
+dist
+docs
+
+configs
