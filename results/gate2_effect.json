@@ -1,0 +1,105 @@
+{
+  "counts": {
+    "blocked": 8,
+    "off_correct": 0,
+    "off_wrong": 7,
+    "off_abstained": 1,
+    "should_abstain": 6
+  },
+  "questions": [
+    {
+      "qid": "T042",
+      "type": "answerable",
+      "question": "How many remotes are in the photo with the cat?",
+      "gold": [
+        "2",
+        "two"
+      ],
+      "answer_without_gate2": "0 [IMG-01]",
+      "outcome_without_gate2": "wrong",
+      "contradicted": {
+        "IMG-01": 0.9987
+      }
+    },
+    {
+      "qid": "T048",
+      "type": "answerable",
+      "question": "How many handbags are in the photo with the banana?",
+      "gold": [
+        "1",
+        "one"
+      ],
+      "answer_without_gate2": "",
+      "outcome_without_gate2": "abstained",
+      "contradicted": {
+        "IMG-01": 0.9999
+      }
+    },
+    {
+      "qid": "T062",
+      "type": "unanswerable",
+      "question": "What is the license plate number of the truck in the photo with the backpack and the umbrella?",
+      "gold": [],
+      "answer_without_gate2": "can ' t see [IMG-01]",
+      "outcome_without_gate2": "wrong",
+      "contradicted": {
+        "IMG-01": 0.7708
+      }
+    },
+    {
+      "qid": "T079",
+      "type": "unanswerable",
+      "question": "What is the license plate number of the bus in the photo with the clock?",
+      "gold": [],
+      "answer_without_gate2": "611 [IMG-01]",
+      "outcome_without_gate2": "wrong",
+      "contradicted": {
+        "IMG-01": 0.9929
+      }
+    },
+    {
+      "qid": "T084",
+      "type": "distractor",
+      "question": "How many bowls are next to the car?",
+      "gold": [],
+      "answer_without_gate2": "0 [IMG-01]",
+      "outcome_without_gate2": "wrong",
+      "contradicted": {
+        "IMG-01": 0.9999
+      }
+    },
+    {
+      "qid": "T090",
+      "type": "distractor",
+      "question": "How many bears are next to the toilet?",
+      "gold": [],
+      "answer_without_gate2": "3 [IMG-01]",
+      "outcome_without_gate2": "wrong",
+      "contradicted": {
+        "IMG-01": 0.9884
+      }
+    },
+    {
+      "qid": "T094",
+      "type": "distractor",
+      "question": "How many cats are next to the elephant?",
+      "gold": [],
+      "answer_without_gate2": "0 [IMG-01]",
+      "outcome_without_gate2": "wrong",
+      "contradicted": {
+        "IMG-01": 0.9966
+      }
+    },
+    {
+      "qid": "T100",
+      "type": "distractor",
+      "question": "How many bears are next to the book?",
+      "gold": [],
+      "answer_without_gate2": "4 [IMG-01]",
+      "outcome_without_gate2": "wrong",
+      "contradicted": {
+        "IMG-01": 0.9979
+      }
+    }
+  ]
+}

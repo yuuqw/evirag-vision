@@ -1,0 +1,7 @@
+﻿split,variant,n,R@1 rerank,R@5 rerank,lenient acc,lenient acc (answered),answer rate,false abstain,abstain acc,abstain F1,cite P,grounded,contradiction abstains,p50 total ms
+test,full RAG (mọi phần mở rộng bật),100,0.3651,0.6032,0.45,0.4821,0.69,0.0667,0.83,0.7606,0.3036,1.0,8,1090.67
+test,bỏ cross-encoder text rerank,100,0.3968,0.6508,0.4667,0.4912,0.72,0.05,0.82,0.7353,0.3684,1.0,5,1072.95
+test,bỏ Gate 2 (kiểm tra mâu thuẫn),100,0.3651,0.6032,0.45,0.4737,0.76,0.05,0.78,0.6563,0.2982,1.0,0,1091.14
+test,bỏ Gate 0 (câu hỏi không nhìn thấy được),100,0.35,0.5625,0.45,0.4821,0.81,0.0667,0.71,0.5085,0.3036,1.0,12,1093.7
+ocr,có OCR (ảnh gold cho sẵn),50,1.0,1.0,0.26,0.3824,0.68,0.32,0.68,,1.0,1.0,15,647.59
+ocr,không OCR (ảnh gold cho sẵn),50,1.0,1.0,0.26,0.3939,0.66,0.34,0.66,,1.0,1.0,16,525.03

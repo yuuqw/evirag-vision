@@ -1,0 +1,214 @@
+{
+  "n_questions": 50,
+  "n_answerable": 50,
+  "n_unverified": 0,
+  "answer": {
+    "exact_match": 0.22,
+    "token_f1": 0.246,
+    "lenient_accuracy": 0.26,
+    "lenient_accuracy_when_answered": 0.3939
+  },
+  "answer_rate": 0.66,
+  "false_abstention_rate": 0.34,
+  "retrieval": {
+    "clip_recall@1": 1.0,
+    "rerank_recall@1": 1.0,
+    "clip_recall@5": 1.0,
+    "rerank_recall@5": 1.0,
+    "clip_recall@10": 1.0,
+    "rerank_recall@10": 1.0
+  },
+  "citation": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "n": 33
+  },
+  "groundedness": {
+    "rate": 1.0,
+    "n": 33,
+    "threshold": 0.1
+  },
+  "abstention": {
+    "accuracy": 0.66,
+    "precision": 0.0,
+    "recall": null,
+    "f1": null,
+    "tp": 0,
+    "fp": 17,
+    "fn": 0,
+    "tn": 33
+  },
+  "abstain_reasons": {
+    "contradiction": 16,
+    "not_visual": 1
+  },
+  "by_type": {
+    "answerable": {
+      "n": 50,
+      "answer_rate": 0.66,
+      "correct_rate": 0.26,
+      "abstain_reasons": {
+        "contradiction": 16,
+        "not_visual": 1
+      }
+    }
+  },
+  "latency_ms": {
+    "citation": {
+      "p50": 29.69,
+      "p95": 47.07,
+      "n": 33
+    },
+    "gate2": {
+      "p50": 28.68,
+      "p95": 40.96,
+      "n": 49
+    },
+    "generation": {
+      "p50": 491.67,
+      "p95": 702.37,
+      "n": 33
+    },
+    "load_images": {
+      "p50": 0.01,
+      "p95": 0.01,
+      "n": 49
+    },
+    "rerank": {
+      "p50": 42.36,
+      "p95": 61.21,
+      "n": 49
+    },
+    "retrieval": {
+      "p50": 0.0,
+      "p95": 0.0,
+      "n": 49
+    },
+    "text_rerank": {
+      "p50": 5.61,
+      "p95": 8.76,
+      "n": 49
+    },
+    "total": {
+      "p50": 525.03,
+      "p95": 929.23,
+      "n": 50
+    },
+    "vqa": {
+      "p50": 98.82,
+      "p95": 148.45,
+      "n": 49
+    }
+  },
+  "split": "ocr",
+  "mode": "full_rag",
+  "signature": "65310e072c49",
+  "tag": "ocr_off",
+  "oracle_retrieval": true,
+  "questions_file": "/content/drive/MyDrive/evirag/eval/questions_ocr.jsonl",
+  "raw_records": "/content/drive/MyDrive/evirag/results/raw/ocr/full_rag__65310e072c49.jsonl",
+  "gpu": "Tesla T4",
+  "gates": {
+    "tau_retrieval": 0.27,
+    "nli_entailment_min": 0.1,
+    "contradiction_min": 0.7,
+    "use_contradiction": true,
+    "use_nonvisual": true,
+    "gate1_signal": "clip"
+  },
+  "switches": {
+    "use_text_rerank": true,
+    "use_ocr": false,
+    "use_contradiction": true,
+    "use_nonvisual": true,
+    "gate1_signal": "clip",
+    "fill_citation_only": true
+  },
+  "evidence_min_itm": 0.3,
+  "complete": true,
+  "memory": {
+    "n_samples": 50,
+    "ram_rss_mib_max": 4700.43,
+    "ram_rss_mib_last": 4700.43,
+    "gpu_allocated_mib_max": 5669.99,
+    "gpu_allocated_mib_last": 5669.99,
+    "gpu_reserved_mib_max": 6266.0,
+    "gpu_reserved_mib_last": 6266.0,
+    "gpu_peak_allocated_mib_max": 5762.53,
+    "gpu_peak_allocated_mib_last": 5762.53
+  },
+  "model_loads": [
+    {
+      "name": "retriever",
+      "model_id": "openai/clip-vit-base-patch32",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 1.254,
+      "ram_before_mib": 3069.21,
+      "ram_after_mib": 3080.46,
+      "gpu_before_mib": 8.12,
+      "gpu_after_mib": 585.2,
+      "error": null
+    },
+    {
+      "name": "reranker",
+      "model_id": "Salesforce/blip-itm-base-coco",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 10.147,
+      "ram_before_mib": 3082.55,
+      "ram_after_mib": 3356.98,
+      "gpu_before_mib": 585.2,
+      "gpu_after_mib": 1045.0,
+      "error": null
+    },
+    {
+      "name": "vqa",
+      "model_id": "Salesforce/blip-vqa-base",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 102.688,
+      "ram_before_mib": 3541.92,
+      "ram_after_mib": 3935.23,
+      "gpu_before_mib": 1132.2,
+      "gpu_after_mib": 1833.02,
+      "error": null
+    },
+    {
+      "name": "generator",
+      "model_id": "google/flan-t5-large",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 175.748,
+      "ram_before_mib": 3936.93,
+      "ram_after_mib": 4391.57,
+      "gpu_before_mib": 1833.02,
+      "gpu_after_mib": 4964.75,
+      "error": null
+    },
+    {
+      "name": "nli",
+      "model_id": "cross-encoder/nli-deberta-v3-base",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 24.552,
+      "ram_before_mib": 4433.64,
+      "ram_after_mib": 4444.38,
+      "gpu_before_mib": 4964.75,
+      "gpu_after_mib": 5669.99,
+      "error": null
+    },
+    {
+      "name": "text_reranker",
+      "model_id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 17.092,
+      "ram_before_mib": 3357.46,
+      "ram_after_mib": 3540.59,
+      "gpu_before_mib": 1045.0,
+      "gpu_after_mib": 1132.2,
+      "error": null
+    }
+  ]
+}
