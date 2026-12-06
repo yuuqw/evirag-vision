@@ -50,9 +50,8 @@ Thumbs.db
 
 .claude
 
-scripts
-tests
-dist
-docs
-
-configs
+# Ignored project folders (root-anchored)
+/scripts/
+/tests/
+/docs/
+/configs/
