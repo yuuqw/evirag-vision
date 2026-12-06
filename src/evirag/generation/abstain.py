@@ -1,6 +1,7 @@
-"""The three abstention gates as small pure functions.
+"""The abstention gates as small pure functions.
 
-Gate 1 (retrieval):  max ITM match probability < tau_retrieval  -> low_score
+Gate 0 (question):   asks for a fact no photo shows (name, age...) -> not_visual  (``evirag.generation.nonvisual``)
+Gate 1 (retrieval):  best gate-1 score (CLIP cosine, or rerank score) < tau_retrieval  -> low_score
 Gate 2 (evidence):   see ``evirag.evidence.contradiction``      -> contradiction | insufficient
 Gate 3 (answer):     model says INSUFFICIENT_EVIDENCE / empty     -> insufficient
                      a sentence has no supporting citation        -> unsupported
@@ -12,6 +13,7 @@ from evirag.generation.citation import CitationOutcome, strip_citations
 from evirag.schemas import ABSTAIN_INSUFFICIENT, ABSTAIN_LOW_SCORE, ABSTAIN_UNSUPPORTED
 
 ABSTAIN_MESSAGES = {
+    "not_visual": "Câu hỏi về thông tin không thể thấy trong ảnh (tên, tuổi, số điện thoại, chủ sở hữu, nơi/ngày chụp).",
     "low_score": "Không tìm thấy ảnh đủ liên quan trong kho tri thức.",
     "contradiction": "Bằng chứng mâu thuẫn nhau, không thể trả lời chắc chắn.",
     "insufficient": "Bằng chứng không đủ để trả lời câu hỏi.",
