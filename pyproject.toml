@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evirag"
-version = "0.1.0"
+version = "0.3.0"
 description = "Evidence-grounded multimodal RAG: retrieve images, extract evidence, answer with [IMG-xx] citations, abstain when unsupported."
 readme = "README.md"
 requires-python = ">=3.11"
