@@ -54,13 +54,17 @@ def ensure_local_data(cfg: Config) -> Path:
     local = cfg.paths.local_data_dir
     images_dir = local / "images"
     bundle = cfg.paths.images_bundle_path
-    if not (images_dir.exists() and any(images_dir.iterdir())):
+    drive_meta = cfg.paths.metadata_drive_path
+    incomplete = not (images_dir.exists() and any(images_dir.iterdir()))
+    if not incomplete and drive_meta.exists():
+        # e.g. TextVQA images were added to the bundle after this disk was filled
+        incomplete = any(not (local / r.file).exists() for r in load_metadata_file(drive_meta).values())
+    if incomplete:
         if not bundle.exists():
             raise FileNotFoundError(f"no local images and no bundle at {bundle}; run prepare first")
         local.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(bundle) as zf:
             _safe_extract_all(zf, local)
-    drive_meta = cfg.paths.metadata_drive_path
     if drive_meta.exists() and drive_meta != cfg.paths.metadata_local_path:
         shutil.copyfile(drive_meta, cfg.paths.metadata_local_path)
     return local
