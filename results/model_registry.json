@@ -1,0 +1,83 @@
+{
+  "device": "cuda",
+  "models": [
+    {
+      "name": "retriever",
+      "model_id": "openai/clip-vit-base-patch32",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 1.254,
+      "ram_before_mib": 3069.21,
+      "ram_after_mib": 3080.46,
+      "gpu_before_mib": 8.12,
+      "gpu_after_mib": 585.2,
+      "error": null
+    },
+    {
+      "name": "reranker",
+      "model_id": "Salesforce/blip-itm-base-coco",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 10.147,
+      "ram_before_mib": 3082.55,
+      "ram_after_mib": 3356.98,
+      "gpu_before_mib": 585.2,
+      "gpu_after_mib": 1045.0,
+      "error": null
+    },
+    {
+      "name": "vqa",
+      "model_id": "Salesforce/blip-vqa-base",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 102.688,
+      "ram_before_mib": 3541.92,
+      "ram_after_mib": 3935.23,
+      "gpu_before_mib": 1132.2,
+      "gpu_after_mib": 1833.02,
+      "error": null
+    },
+    {
+      "name": "generator",
+      "model_id": "google/flan-t5-large",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 175.748,
+      "ram_before_mib": 3936.93,
+      "ram_after_mib": 4391.57,
+      "gpu_before_mib": 1833.02,
+      "gpu_after_mib": 4964.75,
+      "error": null
+    },
+    {
+      "name": "nli",
+      "model_id": "cross-encoder/nli-deberta-v3-base",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 24.552,
+      "ram_before_mib": 4433.64,
+      "ram_after_mib": 4444.38,
+      "gpu_before_mib": 4964.75,
+      "gpu_after_mib": 5669.99,
+      "error": null
+    },
+    {
+      "name": "text_reranker",
+      "model_id": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "status": "loaded",
+      "load_count": 1,
+      "load_seconds": 17.092,
+      "ram_before_mib": 3357.46,
+      "ram_after_mib": 3540.59,
+      "gpu_before_mib": 1045.0,
+      "gpu_after_mib": 1132.2,
+      "error": null
+    }
+  ],
+  "memory_now": {
+    "ram_rss_mib": 4526.02,
+    "gpu_allocated_mib": 5669.99,
+    "gpu_reserved_mib": 6232.0,
+    "gpu_peak_allocated_mib": 6126.91
+  }
+}

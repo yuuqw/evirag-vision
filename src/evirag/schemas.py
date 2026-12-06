@@ -22,7 +22,9 @@ ABSTAIN_LOW_SCORE = "low_score"
 ABSTAIN_CONTRADICTION = "contradiction"
 ABSTAIN_INSUFFICIENT = "insufficient"
 ABSTAIN_UNSUPPORTED = "unsupported"
+ABSTAIN_NOT_VISUAL = "not_visual"  # Gate 0: the question asks for a fact no photo shows
 ABSTAIN_REASONS = (
+    ABSTAIN_NOT_VISUAL,
     ABSTAIN_LOW_SCORE,
     ABSTAIN_CONTRADICTION,
     ABSTAIN_INSUFFICIENT,
@@ -142,12 +144,24 @@ class Evidence(_DictMixin):
     vqa_answer: str
     ocr_text: str
     source_url: str
+    # Additions to the CLAUDE.md contract (optional): cross-encoder score of the
+    # image's text evidence, and the score the evidence was ranked by.
+    text_score: float | None = None
+    rank_score: float | None = None
 
     def __post_init__(self) -> None:
         _require(bool(CITE_ID_RE.match(self.cite_id)), f"bad cite_id {self.cite_id!r}")
         _require(bool(self.image_id), "evidence image_id is required")
         _require(0.0 <= self.itm_score <= 1.0, f"{self.cite_id}: itm_score must be in [0, 1]")
+        for name in ("text_score", "rank_score"):
+            value = getattr(self, name)
+            _require(value is None or 0.0 <= value <= 1.0, f"{self.cite_id}: {name} must be in [0, 1]")
         _require(-1.0 - 1e-6 <= self.clip_score <= 1.0 + 1e-6, f"{self.cite_id}: clip_score must be a cosine in [-1, 1]")
+
+    @property
+    def score(self) -> float:
+        """The score this evidence was ranked by (ITM unless text rerank was used)."""
+        return self.rank_score if self.rank_score is not None else self.itm_score
 
 
 @dataclass
@@ -206,6 +220,7 @@ class EvalQuestion(_DictMixin):
     gold_image_ids: list[str] = field(default_factory=list)
     should_abstain: bool = False
     verified_by_human: bool = False
+    notes: str = ""  # how the draft was generated / reviewer remarks
 
     def __post_init__(self) -> None:
         _require(bool(self.qid), "qid is required")

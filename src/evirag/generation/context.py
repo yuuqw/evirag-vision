@@ -2,7 +2,8 @@
 
 The whole prompt (instructions + evidence + question) must fit in
 ``max_context_tokens`` counted with the real generator tokenizer. When it does
-not, the lowest-ITM evidence is dropped as a whole; lines are never cut.
+not, the lowest-ranked evidence (ITM, or the combined ITM + text score when the
+text reranker is on) is dropped as a whole; lines are never cut.
 """
 
 from __future__ import annotations
@@ -69,11 +70,11 @@ def build_context(
     max_tokens: int,
     insufficient: str,
 ) -> ContextResult:
-    """Keep as much evidence as fits, best ITM first; drop whole lines from the bottom.
+    """Keep as much evidence as fits, best rank score first; drop whole lines from the bottom.
 
     If not even one evidence line fits, ``included`` is empty and the pipeline abstains.
     """
-    ordered = sorted(evidence, key=lambda ev: ev.itm_score, reverse=True)
+    ordered = sorted(evidence, key=lambda ev: ev.score, reverse=True)
     dropped: list[Evidence] = []
     while ordered:
         prompt = build_prompt(question, ordered, insufficient)

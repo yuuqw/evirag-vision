@@ -47,3 +47,11 @@ results/**/raw/
 Thumbs.db
 .vscode/
 .idea/
+
+.claude
+
+# Ignored project folders (root-anchored)
+/scripts/
+/tests/
+/docs/
+/configs/

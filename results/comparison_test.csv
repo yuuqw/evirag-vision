@@ -1,0 +1,4 @@
+﻿mode,n,unverified,R@1 CLIP,R@5 CLIP,R@10 CLIP,R@1 rerank,R@5 rerank,R@10 rerank,EM,token F1,lenient acc,answer rate,false abstain,cite P,cite R,grounded,abstain acc,abstain P,abstain R,abstain F1,p50 total ms,p95 total ms,GPU peak MiB,RAM max MiB,GPU
+no-RAG (Suy đoán từ kiến thức mô hình),100,0,,,,,,,0.4333,0.4338,0.45,1.0,0.0,,,,0.6,,0.0,,219.99,922.37,5741.51,4596.55,Tesla T4
+retrieval-only (CLIP + caption top-1),100,0,,,,,,,0.0,0.003,0.0167,1.0,0.0,0.1833,0.1833,0.0,0.6,,0.0,,10.61,14.87,5681.9,4596.83,Tesla T4
+full grounded RAG (Dựa trên bằng chứng),100,0,0.1905,0.4921,0.619,0.3651,0.6032,0.7302,0.4333,0.4417,0.45,0.69,0.0667,0.3036,0.3036,1.0,0.83,0.871,0.675,0.7606,1090.67,1482.5,6126.91,4634.75,Tesla T4

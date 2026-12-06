@@ -86,6 +86,11 @@ class PathsConfig:
         return self.home_dir / self.results
 
     @property
+    def eval_dir(self) -> Path:
+        """Working copy of the question sets (drafts + human review) on Drive."""
+        return self.home_dir / "eval"
+
+    @property
     def local_data_dir(self) -> Path:
         return Path(self.local_data)
 
@@ -125,6 +130,8 @@ class RuntimeConfig:
     blip_dtype: str
     generator_dtype: str
     batch_size: int
+    vqa_cache_size: int       # LRU entries (image_id, VQA question) -> answer; 0 disables
+    max_question_chars: int   # longer questions are rejected before any model runs
 
     def __post_init__(self) -> None:
         if self.device not in _DEVICES:
@@ -134,16 +141,24 @@ class RuntimeConfig:
                 raise ConfigError(f"runtime.{name} must be one of {_DTYPES}")
         if self.batch_size < 1:
             raise ConfigError("runtime.batch_size must be >= 1")
+        if self.vqa_cache_size < 0:
+            raise ConfigError("runtime.vqa_cache_size must be >= 0")
+        if self.max_question_chars < 1:
+            raise ConfigError("runtime.max_question_chars must be >= 1")
 
 
 @dataclass(frozen=True)
 class RetrievalConfig:
     faiss_top_k: int
     rerank_top_n: int
+    use_text_rerank: bool
+    text_rerank_weight: float
 
     def __post_init__(self) -> None:
         if not 1 <= self.rerank_top_n <= self.faiss_top_k:
             raise ConfigError("retrieval: need 1 <= rerank_top_n <= faiss_top_k")
+        if not 0.0 <= self.text_rerank_weight <= 1.0:
+            raise ConfigError("retrieval.text_rerank_weight must be in [0, 1]")
 
 
 @dataclass(frozen=True)
@@ -152,13 +167,16 @@ class EvidenceConfig:
     caption_num_beams: int
     vqa_max_new_tokens: int
     min_itm: float
+    use_ocr: bool
+    ocr_min_confidence: float
 
     def __post_init__(self) -> None:
         for name in ("caption_max_new_tokens", "caption_num_beams", "vqa_max_new_tokens"):
             if getattr(self, name) < 1:
                 raise ConfigError(f"evidence.{name} must be >= 1")
-        if not 0.0 <= self.min_itm <= 1.0:
-            raise ConfigError("evidence.min_itm must be in [0, 1]")
+        for name in ("min_itm", "ocr_min_confidence"):
+            if not 0.0 <= getattr(self, name) <= 1.0:
+                raise ConfigError(f"evidence.{name} must be in [0, 1]")
 
 
 @dataclass(frozen=True)
@@ -167,6 +185,8 @@ class GenerationConfig:
     max_new_tokens: int
     num_beams: int
     insufficient_token: str
+    # An output made only of citations ("[IMG-01]") gets the cited evidence's VQA answer as text.
+    fill_citation_only: bool = True
 
     def __post_init__(self) -> None:
         for name in ("max_context_tokens", "max_new_tokens", "num_beams"):
@@ -176,31 +196,55 @@ class GenerationConfig:
             raise ConfigError("generation.insufficient_token must be non-empty")
 
 
+GATE1_SIGNALS = ("clip", "rank")
+
+
 @dataclass(frozen=True)
 class GatesConfig:
     tau_retrieval: float
     nli_entailment_min: float
     contradiction_min: float
+    use_contradiction: bool  # Gate 2 on/off (ablation)
+    # Gate 0 on/off (ablation): refuse questions about facts no photo shows (name, age, phone, owner...).
+    use_nonvisual: bool = True
+    # What Gate 1 thresholds: "clip" = best CLIP cosine of the retrieved images,
+    # "rank" = best rerank score (BLIP-ITM, blended with the text score if on).
+    gate1_signal: str = "clip"
 
     def __post_init__(self) -> None:
-        for f in dataclasses.fields(self):
-            value = getattr(self, f.name)
+        if self.gate1_signal not in GATE1_SIGNALS:
+            raise ConfigError(f"gates.gate1_signal must be one of {GATE1_SIGNALS}, got {self.gate1_signal!r}")
+        for name in ("tau_retrieval", "nli_entailment_min", "contradiction_min"):
+            value = getattr(self, name)
             if not 0.0 <= value <= 1.0:
-                raise ConfigError(f"gates.{f.name} must be in [0, 1], got {value}")
+                raise ConfigError(f"gates.{name} must be in [0, 1], got {value}")
 
 
 @dataclass(frozen=True)
 class EvalConfig:
     recall_ks: list[int]
     latency_warmup: int
+    questions_seed: int
+    dev_counts: list[int]
+    test_counts: list[int]
+    grounding_manual_sample: int
+    ocr_count: int  # TextVQA reading questions for the OCR on/off comparison
 
     def __post_init__(self) -> None:
+        for name in ("dev_counts", "test_counts"):
+            counts = getattr(self, name)
+            if len(counts) != 3 or any(c < 0 for c in counts):
+                raise ConfigError(f"eval.{name} must be [answerable, unanswerable, distractor] >= 0")
+        if sum(self.test_counts) < 100:
+            raise ConfigError("eval.test_counts must add up to at least 100 questions")
         if not self.recall_ks or any(k < 1 for k in self.recall_ks):
             raise ConfigError("eval.recall_ks must be a non-empty list of positive ints")
         if list(self.recall_ks) != sorted(set(self.recall_ks)):
             raise ConfigError("eval.recall_ks must be strictly increasing")
         if self.latency_warmup < 0:
             raise ConfigError("eval.latency_warmup must be >= 0")
+        if self.ocr_count < 0:
+            raise ConfigError("eval.ocr_count must be >= 0")
 
 
 @dataclass(frozen=True)

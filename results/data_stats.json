@@ -1,0 +1,19 @@
+{
+  "total_images": 1500,
+  "meets_minimum_1000": true,
+  "seed": 42,
+  "by_source": {
+    "coco_val2017": 1200,
+    "textvqa_val": 300
+  },
+  "by_license": {
+    "Attribution-NonCommercial-ShareAlike License (http://creativecommons.org/licenses/by-nc-sa/2.0/)": 345,
+    "Attribution-NonCommercial-NoDerivs License (http://creativecommons.org/licenses/by-nc-nd/2.0/)": 333,
+    "CC BY 2.0 (Open Images / Flickr author); TextVQA annotations CC BY 4.0": 300,
+    "Attribution License (http://creativecommons.org/licenses/by/2.0/)": 216,
+    "Attribution-NonCommercial License (http://creativecommons.org/licenses/by-nc/2.0/)": 147,
+    "Attribution-ShareAlike License (http://creativecommons.org/licenses/by-sa/2.0/)": 88,
+    "Attribution-NoDerivs License (http://creativecommons.org/licenses/by-nd/2.0/)": 70,
+    "No known copyright restrictions (http://flickr.com/commons/usage/)": 1
+  }
+}

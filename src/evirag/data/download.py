@@ -88,9 +88,12 @@ def archive_name(url: str) -> str:
 
 
 def download_all(cfg: Config) -> dict[str, Path]:
-    """Download every archive the selected datasets need. Returns name -> path."""
-    if cfg.data.include_textvqa:
-        raise NotImplementedError("TextVQA preparation is part of M7 and not implemented yet")
+    """Download every archive the selected datasets need. Returns name -> path.
+
+    TextVQA: only the question JSON is downloaded. Its 7 GB image archive is read
+    remotely with HTTP Range requests by ``prepare`` (only the selected images),
+    unless the archive already exists in ``paths.downloads``.
+    """
     out: dict[str, Path] = {}
     for key, url in (
         ("coco_annotations", cfg.data.coco_annotations_url),
@@ -101,6 +104,9 @@ def download_all(cfg: Config) -> dict[str, Path]:
             path.unlink()
             raise RuntimeError(f"{path} is not a valid zip; deleted, run again")
         out[key] = path
+    if cfg.data.include_textvqa:
+        url = cfg.data.textvqa_json_url
+        out["textvqa_json"] = download(url, cfg.paths.downloads_dir / archive_name(url))
     return out
 
 

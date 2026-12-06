@@ -16,7 +16,7 @@ import re
 from dataclasses import dataclass, field
 from typing import Protocol
 
-from evirag.evidence.text import evidence_premise, lexical_support, make_claim
+from evirag.evidence.text import evidence_premise, lexical_support, make_claim, sanitize
 from evirag.schemas import CITE_IN_TEXT_RE, Evidence
 
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
@@ -77,6 +77,26 @@ class CitationOutcome:
 
 def strip_citations(text: str) -> str:
     return _WS.sub(" ", _ANY_CITE.sub(" ", text)).strip(" ,;")
+
+
+def fill_citation_only(raw_answer: str, evidence: list[Evidence]) -> str | None:
+    """Answer text for an output made only of citations, e.g. "[IMG-01]".
+
+    FLAN-T5 often answers by pointing at the evidence instead of writing the
+    answer. The cited evidence's VQA answer (the targeted answer to this very
+    question) becomes the text: "[IMG-01]" -> "blue [IMG-01]". The first cited ID
+    that is in the context and has a VQA answer is used; None otherwise (no
+    citation, real text present, or nothing to fill from). Gate 3 then checks
+    the filled answer like any other.
+    """
+    if strip_citations(raw_answer):
+        return None
+    by_id = {ev.cite_id: ev for ev in evidence}
+    for cid in CITE_IN_TEXT_RE.findall(raw_answer):
+        ev = by_id.get(cid)
+        if ev is not None and ev.vqa_answer.strip():
+            return f"{sanitize(ev.vqa_answer, 80)} [{cid}]"
+    return None
 
 
 def split_sentences(text: str) -> list[str]:

@@ -1,0 +1,17 @@
+{
+  "engine": "easyocr",
+  "languages": [
+    "en"
+  ],
+  "min_confidence": 0.3,
+  "by_source": {
+    "coco_val2017": {
+      "images": 1200,
+      "with_text": 225
+    },
+    "textvqa_val": {
+      "images": 300,
+      "with_text": 276
+    }
+  }
+}
